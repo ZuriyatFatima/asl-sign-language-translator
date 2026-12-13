@@ -1,0 +1,6 @@
+X.npy
+X50.npy
+asl_env/
+__pycache__/
+*.pyc
+demo_examples.png
