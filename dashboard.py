@@ -98,7 +98,10 @@ with tab1:
         st.subheader(f"Signer {signer[i]} signed:  {classes[y[i]].upper()}")
         df = pd.DataFrame({"word": [classes[k] for k in top3[i]], "confidence %": [round(float(probs[i, k]) * 100, 1) for k in top3[i]]})
         st.write("**The model's top-3 guesses**")
-        st.bar_chart(df.set_index("word"), horizontal=True)
+        st.vega_lite_chart(df, {"mark": {"type": "bar", "color": "#6C8EBF"},
+                                "encoding": {"y": {"field": "word", "type": "nominal", "sort": None, "title": None},
+                                             "x": {"field": "confidence %", "type": "quantitative", "scale": {"domain": [0, 100]}, "title": "confidence (%)"}}},
+                           use_container_width=True)
         if hit1[i]: st.success(f"Correct: first guess is '{classes[top3[i][0]]}'.")
         elif hit3[i]: st.warning(f"Not first guess ('{classes[top3[i][0]]}'), but the right word is in the top 3.")
         else: st.error(f"Wrong: guessed '{classes[top3[i][0]]}'. The model can be confidently wrong.")
