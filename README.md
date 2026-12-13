@@ -7,6 +7,10 @@ A group project for Artificial Neural Networks (COMSATS University Islamabad).
 
 Group: Zuriyat Fatima, Maryam Yaqoob, Dur Muhammad Khan.
 
+![Dashboard screenshot](assets/dashboard.png)
+
+*The dashboard replays a test video as a moving skeleton (lips, arms, both hands) and shows the model's top-3 guesses.*
+
 ## Quick start (demo and dashboard)
 Needs the 3 trained models `model_final_s10.keras`, `model_final_s11.keras`, `model_final_s12.keras` and `demo_samples.npz` in the same folder as the scripts.
 ```
